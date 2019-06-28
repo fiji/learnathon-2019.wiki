@@ -5,10 +5,20 @@ This example will describe how to use eclipse.
 1) Import [this maven project](https://github.com/fiji/learnathon-2019/tree/master/dependency_clash) into eclipse
 2) Navigate to the folder containing the "pom.xml" file, and run `mvn`
 3) Observe that you get the error below "No Duplicate Classes Allowed"
-4) Open the pom.xml in eclipse
-5) Open the "Dependency Hierarchy" tab.
+4) Find the part of the error output telling us that it is the `regexp` and `xalan` dependencies that have duplicate classes
+5) Open the pom.xml in eclipse
+6) Open the "Dependency Hierarchy" tab.
+7) Type "xalan" into the Filter field near the top-right of the "Dependency Hierarchy" window, and see that we're depending on `xalan-2.7.1`
+8) Right click `xalan-2.7.1` in the window, choose "Exclude maven artifact", and press "Ok"
+9) Save the pom.xml
+10) Notice that the pom.xml changed - look at what it did. (`git diff` will show what the changes are)
+11) Go back to the command line, run `mvn` and see that it works now!
+12) If you'd like, compare with the pom.xml in the solutions folder
 
 #### Duplicate classes error
+Notice that duplicate classes that cause the enforcer to complain were
+found in the dependencies: `regexp` and `xalan`.
+ 
 ```
 No Duplicate Classes Allowed!
 - For duplicate transitive dependencies, add dependency exclusions.
